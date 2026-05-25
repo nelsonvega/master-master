@@ -15,6 +15,7 @@ This repo contains:
 - **`run-mastery.bat` / `run-mastery.sh`** — one-click launchers at the repo root that expose every generator parameter (including `SOURCES`) as a variable.
 - **`run-viewer.bat` / `run-viewer.sh`** — one-click launchers at the repo root that boot the Mastery Viewer (installs deps the first time, then starts API + web).
 - **`mastery-viewer/`** — React + Express landing-page app that auto-discovers every mastery profile under a configurable root and renders Overview / KCs / Path / Sources / Files tabs.
+- **`mastery-mcp/`** — Model Context Protocol server. Installs as a `mastery-mcp` console script that any MCP client (Claude Desktop, Claude Code, Continue, Cursor) can spawn to read profiles, run the generator, replace source manifests, and follow `AGENT-FILL-FROM-SOURCE.md` — from anywhere on the machine. Shares its root config with the viewer.
 
 ---
 
@@ -99,6 +100,24 @@ The user does not have to do all 10 immediately. The minimum to get them moving 
 #### 6. Use the Template Prompt from Part 6 of the canonical report
 
 `master-plan-agent.md` Part 6 contains a ready-made prompt for generating the substantive content. **Use it as your internal scaffold** when populating the generated folder — it has 10 sections that map exactly to the work above. You can paraphrase, but do not invent your own structure when the canonical one fits.
+
+#### 6a. Filling a profile from a specific source — use `AGENT-FILL-FROM-SOURCE.md`
+
+When the user hands you a **book / paper / course / doc / talk** and says "go through this and fill out the profile," **do not** improvise. Every generated mastery folder ships with [`AGENT-FILL-FROM-SOURCE.md`](./mastery-template/AGENT-FILL-FROM-SOURCE.md) — an 8-step protocol that walks you through:
+
+```
+0. Orient yourself in the existing profile
+1. Register the source in sources-manifest.yaml
+2. Read the source with intent (three passes)
+3. Extract Knowledge Components atomically
+4. Place KCs into phases, link them in the dep graph
+5. Generate practice items + flashcards per KC
+6. Write a source-notes file (SRC-NNN-notes.md)
+7. Audit source ↔ KC coverage
+8. Report what was touched and what needs human decisions
+```
+
+The protocol includes hard constraints (never invent claims, never duplicate KCs, never declare mastery), an ambiguity-handling table, anti-patterns to avoid, a calibration checklist, and a required structured-report format for hand-off back to the user. **Open that file before consuming any source.**
 
 #### 7. What NOT to do
 

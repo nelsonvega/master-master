@@ -7,6 +7,8 @@ tags: [mastery, template, learning, scaffolding]
 
 A reusable scaffold for building a **Mastery Profile** for any topic, derived from `master-plan-agent.md`. Copy this folder, rename it to your topic (e.g., `mastery-options-pricing/`), and fill in each file in order.
 
+> **Handing this to an AI agent (or a rigorous human) to populate from a book / paper / course?** Point them at [`AGENT-FILL-FROM-SOURCE.md`](./AGENT-FILL-FROM-SOURCE.md) — it's a step-by-step protocol that gets a single source consumed and converted into KCs, drills, flashcards, transfer tasks, and a source-notes file, with explicit coverage audits and a final structured report.
+
 ## How to Use
 
 1. **Start at `00-orientation/domain-map.md`** — define the topic, prerequisites, and time budget.

@@ -1,0 +1,32 @@
+{
+  "mcpServers": {
+    "mastery": {
+      "command": "mastery-mcp",
+      "env": {
+        "MASTERY_HOME": "D:/src/master/master-master"
+      }
+    },
+    "_mastery_fallback_if_PATH_does_not_include_pip_scripts": {
+      "command": "python",
+      "args": ["-m", "mastery_mcp.server"],
+      "env": {
+        "MASTERY_HOME": "D:/src/master/master-master"
+      },
+      "_note": "Rename this entry to 'mastery' and delete the entry above if 'mastery-mcp' is not on PATH after install (common on Windows when pip --user puts scripts in an AppData folder)."
+    }
+  },
+  "_NOTE": {
+    "what_this_is": "Example Claude Desktop config snippet for the mastery MCP server.",
+    "where_to_put_it": {
+      "windows": "%APPDATA%/Claude/claude_desktop_config.json",
+      "macos": "~/Library/Application Support/Claude/claude_desktop_config.json",
+      "linux": "~/.config/Claude/claude_desktop_config.json"
+    },
+    "after_editing": "Restart Claude Desktop. The 'mastery' server will appear in the tool list.",
+    "MASTERY_HOME": "Override only if you moved master-master/. The server auto-detects it when omitted.",
+    "MASTERY_GENERATOR": "Override path to scripts/generate-mastery.py if non-default.",
+    "MASTERY_PYTHON": "Override which Python the server uses to invoke the generator. Defaults to sys.executable.",
+    "two_entries_explained": "The first entry uses the 'mastery-mcp' console script. If that isn't on PATH (common on Windows with pip --user), use the second pattern instead: rename it to 'mastery' and remove the first.",
+    "merging_with_existing_servers": "If claude_desktop_config.json already has mcpServers, merge the 'mastery' entry into the existing object; don't replace the file."
+  }
+}

@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mastery-mcp"
+version = "0.1.0"
+description = "Model Context Protocol server for the Mastery Profile system (master-master)."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Mastery System" }]
+license = { text = "MIT" }
+dependencies = [
+    "mcp[cli]>=1.2.0",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+mastery-mcp = "mastery_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mastery_mcp"]
