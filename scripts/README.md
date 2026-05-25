@@ -87,6 +87,7 @@ python scripts/generate-mastery.py "My Thing" --output-dir D:/projects
 | `--output-dir` | `-OutputDir` | `.` | Parent dir for `mastery-<slug>/` |
 | `--template-dir` | `-TemplateDir` | auto | Path to `mastery-template/` |
 | `--config` | `-Config` | auto | Defaults file path |
+| `--sources` | `-Sources` | "" | Path to a sources YAML file (replaces the stub `09-resources/sources-manifest.yaml`) |
 | `--force` | `-Force` | off | Overwrite destination |
 | `--dry-run` | `-DryRun` | off | Print plan; change nothing |
 | `--show-defaults` | `-ShowDefaults` | off | Print resolved defaults and exit |

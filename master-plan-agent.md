@@ -249,6 +249,110 @@ MasteryProfile:
 ```
 
 ***
+## Part 5A: Sources as First-Class Inputs to Mastery
+
+Mastery is not generated from thin air. Every Knowledge Component is acquired by consuming **sources** — concrete artifacts produced by people who already know the thing. A Mastery Profile is only as good as the sources it draws from. This part defines what a source is, how sources connect to the rest of the schema, and the discipline of source curation.
+
+### 5A.1 What Counts as a Source
+Any artifact that contributes domain knowledge:
+
+| Type | Examples | Typical role |
+|------|----------|--------------|
+| **Book** | Hull's *Options, Futures and Other Derivatives*; Knuth's *TAOCP* | Foundational structured knowledge |
+| **Paper** | Black–Scholes 1973; "Attention Is All You Need" | Primary/seminal sources; current research |
+| **Course** | MIT OCW lectures; Coursera specializations | Structured curriculum with feedback |
+| **Documentation** | Official API refs, language specs, RFCs | Permanent reference, not read-once |
+| **Talk / Video / Podcast** | Conference talks, lecture series, technical podcasts | Expert intuition, high-bandwidth |
+| **Dataset** | ImageNet; CRSP; public benchmarks | Where theory meets data |
+| **Repository** | Reference implementations, well-known open-source code | Reading code is reading thought |
+| **Person** | Authors, professors, practitioners | Direct mentorship, expert feedback |
+| **Community** | Forums, Discord servers, mailing lists | Peer learning, signal compression |
+
+### 5A.2 The Source–KC Invariant
+**Every required Knowledge Component must be covered by at least one primary source.** This is the load-bearing invariant of source-driven mastery:
+
+- A KC with **zero sources** is either ill-defined or a gap you must fill before starting.
+- A KC with **only one source** is at risk: a single source can be wrong, misleading, or pitched at the wrong level.
+- A KC with **3+ diverse sources** (e.g., book + paper + repo) is robust — you have triangulation.
+
+Practically: in each KC file, cite the source IDs. In the canonical `sources-manifest.yaml`, every source lists which KCs it covers. The two views should match (a coverage audit catches drift).
+
+### 5A.3 Source Metadata
+Every source has the same metadata footprint, regardless of type:
+
+```yaml
+- id: SRC-NNN              # stable identifier
+  type: book               # one of the 9 types above
+  title: ""
+  authors: []
+  year: 0
+  url: ""                  # or doi / isbn / arxiv id
+  difficulty: 1            # 1–5
+  depth: introductory      # introductory | intermediate | advanced | reference
+  covers_kcs: []           # [KC-001, KC-005] — the link
+  status: queued           # queued | active | done | skimmed | dropped | reference
+  estimated_hours: 0
+  actual_hours: 0
+  notes: ""
+  local_path: ""           # optional: path under sources/ if a copy exists
+```
+
+Sources of different types add a few extra fields (e.g., papers have a venue and DOI, datasets have a license, repositories have a star count) but the core schema is identical.
+
+### 5A.4 Source Curation Discipline
+Sources fail more often by oversupply than undersupply. Three rules to prevent source hoarding:
+
+1. **No source enters "queued" unless you intend to consume it within 30 days.** Promised reading is not learning.
+2. **Drop a source after 2 weeks of "queued" with no movement.** Move to a separate "deferred" list outside the profile — it shouldn't pollute your active inventory.
+3. **Every "done" source produces an artifact:** notes (`sources/SRC-NNN-notes.md`), flashcards, an updated KC probability, or a project. Consumption without artifact = entertainment.
+
+The dual failure mode — undersupply — is rarer but real:
+- If a KC has no source, you are *speculating* about that KC, not learning it. Find a source before proceeding.
+- If a community / mentor is impossible to find, the KC may be in a frontier area where mastery requires producing knowledge, not consuming it.
+
+### 5A.5 Source Consumption Protocol
+Each source type has its own efficient consumption pattern. The defaults:
+
+| Type | Default protocol |
+|------|------------------|
+| Book | Active read with flashcards as you go; chapter summaries; problems |
+| Paper | Three-pass method: 10-min skim → 1-hour read → multi-hour deep read |
+| Course | Pause-and-practice between modules; don't binge; write a 1-page summary at end |
+| Doc | Bookmark indexes, not deep pages; lookup on demand; cheat-sheet the parts used > 5×/wk |
+| Talk | Watch at 1.25–2×, pause to write key claims, one-line thesis summary at end |
+| Dataset | One notebook per KC the dataset exercises; version-pin the data |
+| Repo | README → tests → critical path → re-implement a small piece |
+| Person | Specific questions, prepared in writing, with the smallest ask that gets feedback |
+| Community | Lurk → contribute → ask; high-signal channels only; audit monthly |
+
+### 5A.6 Source-to-Mastery Pipeline
+The full flow:
+
+```
+[Source]   →   [Consumption with notes]   →   [KC update]   →   [Mastery vector]
+                                ↓
+                        [Flashcards / drills]
+                                ↓
+                        [Spaced repetition]
+                                ↓
+                        [Retention check]
+                                ↓
+                        [Application + transfer]
+```
+
+A source enters at the left; mastery emerges on the right. The full pipeline is what converts inputs into measurable competence. Stopping at "I read the book" leaves all the value on the table.
+
+### 5A.7 Where Sources Live in the Schema
+The schema in Part 5 plus the operational scaffold materialises sources in three places:
+
+1. **`mastery-profile.yaml`** — top-level `sources:` block with counts and coverage flags.
+2. **`09-resources/sources-manifest.yaml`** — canonical list with full metadata.
+3. **`09-resources/sources/`** — physical artifacts (PDFs, notes, transcripts, notebooks).
+4. **Each KC file** — `sources:` field citing which sources cover it.
+
+Tools and reviews then enforce consistency: weekly review checks that no required KC drifted to zero sources; monthly review re-curates the manifest, dropping stalled "queued" entries.
+
+***
 ## Part 6: Template Prompt — Topic Mastery Roadmap Generator
 Use this prompt with any LLM (including Claude or GPT-4) to generate a fully instantiated Mastery Profile and roadmap for any topic. Copy, fill in the bracketed fields, and run.
 
@@ -268,6 +372,24 @@ CONTEXT ABOUT ME:
 - Target proficiency in: [e.g., "90 days"]
 - Ultimate goal: [e.g., "Build and deploy a live trading strategy"]
 - Learning constraints: [e.g., "No formal instructor, self-directed only"]
+
+SOURCES PROVIDED (optional — but strongly preferred):
+List any artifacts you already have or have committed to using. Sources
+are first-class inputs (see Part 5A). Each entry: type, title, why you
+chose it, which KCs you expect it to cover (if known).
+
+- [type: book   ]  title: "[e.g., Hull's Options, Futures, and Other Derivatives]"
+                   why: "Foundational reference"  covers: [KC unknown — you map]
+- [type: paper  ]  title: "[e.g., Black–Scholes 1973]"
+- [type: course ]  title: "[e.g., MIT 15.401 Finance Theory I]"
+- [type: doc    ]  title: "[e.g., QuantLib documentation]"
+- [type: talk   ]  title: "[e.g., A Hull lecture series on YouTube]"
+- [type: dataset]  title: "[e.g., CRSP US Stock Database]"
+- [type: repo   ]  title: "[e.g., quantlib/QuantLib]"
+- [type: person ]  name:  "[e.g., A mentor / professor / practitioner I can ask]"
+If you have NO sources: say so explicitly. Sourcing recommendations then
+become part of your job — generate a starter source set, with rationale,
+covering every required KC.
 
 Please generate a complete Mastery Profile with the following sections:
 
@@ -289,6 +411,8 @@ Please generate a complete Mastery Profile with the following sections:
    - Primary activity types per phase (readings, drills, projects, etc.)
    - Key resources (books, courses, tools, communities)
    - Milestone and exit criteria per phase
+   - Per-phase source mix: which sources are consumed in this phase
+     (drawing from the SOURCES PROVIDED list, supplemented as needed)
 
 4. KPIs AND MEASUREMENT PLAN
    - Quantitative KPIs: KC coverage %, mastery probability, retention rates, 
@@ -330,9 +454,19 @@ Please generate a complete Mastery Profile with the following sections:
     - Overall Mastery Score formula
     - What score represents Competent / Proficient / Expert / Master level
 
+11. SOURCE MANIFEST (Part 5A)
+    - The full source list with metadata (type, title, authors, URL,
+      difficulty, depth, status, estimated_hours)
+    - Source-to-KC coverage map (each KC must cite ≥ 1 primary source;
+      flag any KC with zero coverage as a gap to close)
+    - For each phase, the prioritized source consumption order
+    - Curation discipline: which sources to drop if time runs short
+
 Format the output as a structured document with clear headers. Be specific 
 to the topic — do not give generic advice. Use real resources, real tools, 
-and real practice techniques for this domain.
+and real practice techniques for this domain. Cite real, current sources
+in section 11 (books that exist, papers that are findable, courses that
+are running) — invented sources are useless to the learner.
 ```
 
 ***

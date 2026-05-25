@@ -1,0 +1,126 @@
+# sources-manifest.yaml — the canonical machine-readable list of every
+# input that feeds your mastery of this topic.
+#
+# A "source" is ANY artifact that contributes knowledge: book, paper, course,
+# documentation, talk, podcast, dataset, repository, person, community.
+#
+# This file is the source-of-truth; the per-type markdown files
+# (books.md, papers.md, etc.) are human-readable projections of it.
+#
+# Each source MUST cite which KCs it covers — that's the link that makes
+# sources first-class drivers of the mastery profile.
+
+sources:
+  # ---- BOOKS ----------------------------------------------------------------
+  - id: SRC-001
+    type: book
+    title: "[Book Title]"
+    authors: ["[Author]"]
+    year: 0000
+    isbn: ""
+    url: ""
+    difficulty: 3              # 1–5
+    depth: intermediate        # introductory | intermediate | advanced | reference
+    covers_kcs: []             # [KC-001, KC-002] — required link to KCs
+    status: queued             # queued | reading | done | skimmed | dropped
+    estimated_hours: 0
+    actual_hours: 0
+    notes: ""
+    local_path: ""             # optional: path under sources/ if you have a copy
+
+  # ---- PAPERS ---------------------------------------------------------------
+  # - id: SRC-002
+  #   type: paper
+  #   title: "[Paper Title]"
+  #   authors: []
+  #   year: 0000
+  #   venue: ""                  # journal/conference
+  #   doi: ""
+  #   url: ""
+  #   difficulty: 4
+  #   depth: advanced
+  #   covers_kcs: []
+  #   status: queued
+  #   notes: ""
+
+  # ---- COURSES --------------------------------------------------------------
+  # - id: SRC-003
+  #   type: course
+  #   title: "[Course Title]"
+  #   provider: ""               # Coursera | MIT OCW | a16z school | bespoke
+  #   instructor: ""
+  #   url: ""
+  #   format: video              # video | interactive | live | text
+  #   difficulty: 2
+  #   covers_kcs: []
+  #   status: queued
+  #   estimated_hours: 0
+
+  # ---- DOCS / REFERENCE -----------------------------------------------------
+  # - id: SRC-004
+  #   type: doc
+  #   title: "[Doc Title]"        # e.g., "Apache Kafka Documentation"
+  #   url: ""
+  #   covers_kcs: []
+  #   status: reference          # docs are usually permanent reference, not "read once"
+
+  # ---- TALKS / VIDEOS / PODCASTS --------------------------------------------
+  # - id: SRC-005
+  #   type: talk
+  #   title: "[Talk Title]"
+  #   speaker: ""
+  #   venue: ""                   # conference / podcast / YouTube channel
+  #   year: 0000
+  #   url: ""
+  #   duration_minutes: 0
+  #   covers_kcs: []
+  #   status: queued
+
+  # ---- DATASETS -------------------------------------------------------------
+  # - id: SRC-006
+  #   type: dataset
+  #   title: "[Dataset Name]"
+  #   provider: ""
+  #   url: ""
+  #   covers_kcs: []
+  #   used_for: ""               # e.g., "practice problems for KC-005"
+
+  # ---- REPOSITORIES (code to study) -----------------------------------------
+  # - id: SRC-007
+  #   type: repository
+  #   title: "[Repo Name]"
+  #   url: ""
+  #   stars: 0
+  #   covers_kcs: []
+  #   notes: ""
+
+  # ---- PEOPLE / COMMUNITIES -------------------------------------------------
+  # - id: SRC-008
+  #   type: person
+  #   name: ""
+  #   role: ""                    # author / practitioner / professor / mentor
+  #   contact: ""                 # twitter handle / email / blog url
+  #   covers_kcs: []
+
+  # - id: SRC-009
+  #   type: community
+  #   name: ""                    # e.g., "QuantConnect forum"
+  #   platform: ""                # Discord / Slack / forum / IRL
+  #   url: ""
+  #   covers_kcs: []
+
+# ---------------------------------------------------------------------------
+# COVERAGE AUDIT — every required KC should be covered by ≥ 1 source.
+# A KC with no source citation is a flag: either find one, or downgrade the KC.
+# ---------------------------------------------------------------------------
+coverage:
+  uncovered_kcs: []              # KCs not yet linked to any source
+  thin_coverage_kcs: []          # KCs with only 1 source (consider adding more)
+
+# ---------------------------------------------------------------------------
+# CURATION DISCIPLINE
+# ---------------------------------------------------------------------------
+# - Add a source only if you actually intend to consume it.
+# - Drop a source after 2 weeks of "queued" with no progress (or move to a
+#   "deferred" list elsewhere). Hoarding sources is a substitute for learning.
+# - Every "done" source should yield ≥ 1 update to the KC mastery vector.

@@ -17,6 +17,30 @@ MasteryProfile:
     #   difficulty: 3                  # 1–5
     #   depends_on: []                 # List of KC ids
     #   mastery_threshold: 0.85
+    #   sources: []                    # List of source IDs covering this KC
+
+  # Sources are the inputs that feed the mastery — books, papers, courses,
+  # docs, talks, datasets, repositories, people, communities. The canonical
+  # list lives in 09-resources/sources-manifest.yaml; the section below is
+  # a high-level inventory + the invariant that every required KC must be
+  # covered by at least one primary source.
+  sources:
+    manifest_path: "09-resources/sources-manifest.yaml"
+    raw_materials_path: "09-resources/sources/"
+    counts:
+      books: 0
+      papers: 0
+      courses: 0
+      docs: 0
+      talks: 0
+      datasets: 0
+      repositories: 0
+      people: 0
+      communities: 0
+    coverage:
+      every_required_kc_has_primary_source: false   # flip to true when audit passes
+      uncovered_kcs: []
+      thin_coverage_kcs: []                          # KCs with only 1 source
 
   mastery_definition:
     required_kcs: []                   # KC ids that must be mastered

@@ -1,0 +1,28 @@
+{
+  "name": "mastery-viewer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Landing page + viewer for Mastery Profile folders generated from the master-master template.",
+  "scripts": {
+    "dev": "concurrently -k -n SERVER,WEB -c yellow,cyan \"npm:server\" \"npm:web\"",
+    "server": "node server.mjs",
+    "web": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "js-yaml": "^4.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-markdown": "^9.0.1",
+    "remark-gfm": "^4.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "concurrently": "^8.2.2",
+    "vite": "^5.3.1"
+  }
+}

@@ -7,6 +7,7 @@ difficulty: 3             # 1–5
 depends_on: []            # list of KC ids
 mastery_threshold: 0.85
 estimated_hours: 0
+sources: []               # list of source IDs from 09-resources/sources-manifest.yaml
 ---
 
 # KC-000: [Name]
@@ -57,3 +58,17 @@ Each item must elicit Bloom level **[target]** or higher.
 - Prerequisite: [KC-XXX]
 - Builds toward: [KC-YYY]
 - Sibling (same layer): [KC-ZZZ]
+
+## Sources
+The artifacts in `09-resources/sources-manifest.yaml` that cover this KC.
+Every required KC should cite ≥ 1 primary source. A KC with no source is
+either under-defined or you have a gap to fill before starting it.
+
+| Source ID | Type | Title | Primary / Supplemental | Notes |
+|-----------|------|-------|------------------------|-------|
+| SRC-XXX | book / paper / course / doc / talk / dataset / repo | [Title] | primary | [why this one for this KC] |
+
+## Source-Notes Cross-Reference
+For each source consumed in service of this KC, link to the notes:
+- [ ] SRC-XXX → `09-resources/sources/SRC-XXX-notes.md`
+- [ ] SRC-YYY → `09-resources/sources/SRC-YYY-notes.md`

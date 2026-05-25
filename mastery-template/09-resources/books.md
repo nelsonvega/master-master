@@ -1,6 +1,8 @@
 # Books — [Topic Name]
 
 > Curated, ranked. A book that isn't being read is just shelf decoration.
+> Each entry below must also appear in `sources-manifest.yaml` (canonical list)
+> with a `covers_kcs:` mapping linking it to the KCs it advances.
 
 ## Foundational (read first)
 | # | Title | Author | Why | Status | KCs Covered |
