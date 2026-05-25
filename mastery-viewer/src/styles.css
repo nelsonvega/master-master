@@ -1136,6 +1136,31 @@ button { font: inherit; cursor: pointer; transition: background 0.15s, border-co
   white-space: pre-wrap; max-height: 200px; overflow: auto;
 }
 
+.docker-hint {
+  display: flex; gap: 12px; align-items: flex-start;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 12.5px; line-height: 1.5; color: var(--text-soft);
+}
+.docker-hint-mark { font-size: 22px; line-height: 1; }
+.docker-hint strong { color: var(--accent); }
+.docker-hint code {
+  background: rgba(125,211,252,0.12);
+  padding: 1px 6px; border-radius: 3px;
+  color: var(--accent);
+}
+.docker-hint-list {
+  margin: 8px 0 6px; padding-left: 20px;
+  font-size: 12px; line-height: 1.7;
+}
+.docker-hint-list li { margin: 2px 0; }
+.docker-hint-extra {
+  margin-top: 6px; font-size: 11.5px;
+  color: var(--text-muted);
+}
+
 /* ============================================================ */
 /* ============  KC DEPENDENCY GRAPH  ========================= */
 /* ============================================================ */

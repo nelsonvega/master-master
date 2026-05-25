@@ -16,6 +16,7 @@ This repo contains:
 - **`run-viewer.bat` / `run-viewer.sh`** — one-click launchers at the repo root that boot the Mastery Viewer (installs deps the first time, then starts API + web).
 - **`mastery-viewer/`** — React + Express landing-page app that auto-discovers every mastery profile under a configurable root and renders Overview / KCs / Path / Sources / Files tabs.
 - **`mastery-mcp/`** — Model Context Protocol server. Installs as a `mastery-mcp` console script that any MCP client (Claude Desktop, Claude Code, Continue, Cursor) can spawn to read profiles, run the generator, replace source manifests, and follow `AGENT-FILL-FROM-SOURCE.md` — from anywhere on the machine. Shares its root config with the viewer.
+- **`Dockerfile` + `docker-compose.yml`** — production deployment. One image bundles the Express API + built React frontend + Python generator on port 3001. Bind-mount any folder as `/data` to expose your profiles to the container. Full guide in [`DOCKER.md`](./DOCKER.md): `cp .env.example .env && docker compose up -d --build`.
 
 ---
 

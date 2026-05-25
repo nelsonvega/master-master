@@ -3,9 +3,14 @@
 
 async function jsonOrThrow(res) {
   if (!res.ok) {
-    let detail = "";
-    try { detail = (await res.json())?.error || ""; } catch {}
-    throw new Error(`${res.status} ${res.statusText}${detail ? ` — ${detail}` : ""}`);
+    let body = null;
+    try { body = await res.json(); } catch {}
+    const err = new Error(
+      `${res.status} ${res.statusText}${body?.error ? ` — ${body.error}` : ""}`
+    );
+    err.status = res.status;
+    err.body = body;
+    throw err;
   }
   return res.json();
 }
@@ -62,6 +67,9 @@ export const api = {
   },
   async getGeneratorInfo() {
     return jsonOrThrow(await fetch("/api/generator/info"));
+  },
+  async getEnvironment() {
+    return jsonOrThrow(await fetch("/api/environment"));
   },
   async createProfile(payload) {
     return jsonOrThrow(

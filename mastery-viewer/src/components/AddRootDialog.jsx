@@ -1,10 +1,16 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { api } from "../api.js";
 
 export default function AddRootDialog({ existing, onSubmit, onClose }) {
   const [path, setPath] = useState("");
   const [label, setLabel] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
+  const [env, setEnv] = useState(null);
+
+  useEffect(() => {
+    api.getEnvironment().then(setEnv).catch(() => {});
+  }, []);
 
   const submit = async (e) => {
     e.preventDefault();
@@ -42,6 +48,32 @@ export default function AddRootDialog({ existing, onSubmit, onClose }) {
             <code> mastery-profile.yaml</code> in them. The viewer scans roots to
             discover profiles.
           </p>
+
+          {env?.containerized && (
+            <div className="docker-hint">
+              <span className="docker-hint-mark">🐳</span>
+              <div>
+                <strong>Running in Docker.</strong> {env.mappings?.length || 0} host{" "}
+                folder{env.mappings?.length === 1 ? "" : "s"} bind-mounted.
+                Paste any path under one of these — the server translates host
+                paths to the container side automatically:
+                {env.mappings?.length > 0 && (
+                  <ul className="docker-hint-list">
+                    {env.mappings.map((m, i) => (
+                      <li key={i}>
+                        <code>{m.host}</code>{" "}
+                        <span className="muted">→ {m.container}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <div className="docker-hint-extra">
+                  To add another mount, edit <code>MASTERY_PATHS</code> in <code>.env</code>{" "}
+                  and rerun <code>run.bat</code>.
+                </div>
+              </div>
+            </div>
+          )}
 
           <label className="form-label">
             Path

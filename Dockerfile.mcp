@@ -1,0 +1,47 @@
+###############################################################################
+#  Mastery MCP — Docker image
+#
+#  Stdio Python MCP server that exposes the master-master system as tools to
+#  any MCP-aware client (Claude Desktop, Claude Code, etc.). The container is
+#  ephemeral by design — the MCP client spawns it per-session with:
+#
+#    docker run -i --rm <volumes> mastery-mcp:latest
+#
+#  Build context: the master-master/ root (so the image can grab scripts/,
+#  mastery-template/, master-plan-agent.md alongside the MCP package itself).
+###############################################################################
+
+FROM python:3.12-slim
+
+# Keep the image lean
+ENV PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+# Install the MCP package (pulls mcp[cli] + pyyaml as deps)
+COPY mastery-mcp/pyproject.toml mastery-mcp/README.md ./mastery-mcp/
+COPY mastery-mcp/src/                                  ./mastery-mcp/src/
+RUN pip install ./mastery-mcp
+
+# Bring in the rest of the system that the MCP exposes
+COPY master-plan-agent.md  ./master-plan-agent.md
+COPY scripts/              ./scripts/
+COPY mastery-template/     ./mastery-template/
+
+# Default environment — override via -e at `docker run` time
+ENV MASTERY_HOME=/app \
+    MASTERY_GENERATOR=/app/scripts/generate-mastery.py \
+    MASTERY_PYTHON=python3 \
+    MASTERY_STATE_FILE=/var/lib/mastery/config.json \
+    MASTERY_ROOT=/data
+
+# Volumes: profiles on /data, state on /var/lib/mastery.
+# Both are intended to be mounted by the spawning MCP client.
+RUN mkdir -p /data /var/lib/mastery
+VOLUME ["/data", "/var/lib/mastery"]
+
+# MCP speaks JSON-RPC over stdio. No port. No daemonisation.
+ENTRYPOINT ["mastery-mcp"]

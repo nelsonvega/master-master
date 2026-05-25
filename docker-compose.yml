@@ -1,0 +1,44 @@
+# Mastery viewer — single-service stack.
+#
+#   docker compose up -d --build       (first run; builds image)
+#   docker compose up -d               (subsequent; uses cached image)
+#   docker compose logs -f             (tail)
+#   docker compose down                (stop)
+#   docker compose down -v             (stop + drop state volume — config wipe)
+#
+# Configuration via .env (see .env.example). Two volumes:
+#
+#   MASTERY_DATA    — host folder containing your mastery-<topic>/ profile
+#                     folders. Bind-mounted into /data so profiles persist
+#                     entirely on the host filesystem.
+#   mastery-config  — named volume for ~/.mastery-viewer-config.json
+#                     equivalent (the registered-roots list). Survives
+#                     container restarts.
+
+services:
+  mastery:
+    build: .
+    image: mastery-system:latest
+    container_name: mastery-viewer
+    ports:
+      - "${HOST_PORT:-3001}:3001"
+    volumes:
+      - "${MASTERY_DATA:-./data}:/data"
+      - mastery-config:/var/lib/mastery
+    environment:
+      MASTERY_VIEWER_MODE: production
+      MASTERY_VIEWER_PORT: 3001
+      MASTERY_STATE_FILE: /var/lib/mastery/config.json
+      MASTERY_HOME: /app
+      MASTERY_GENERATOR: /app/scripts/generate-mastery.py
+      MASTERY_PYTHON: python3
+      MASTERY_ROOT: /data
+      # Host↔container path translation. When MASTERY_DATA_ABS is set
+      # (run.bat / run.sh do this automatically), the UI can accept host
+      # paths like "D:/src/master" and the server maps them to /data.
+      MASTERY_HOST_DATA_PATH: ${MASTERY_DATA_ABS:-}
+      MASTERY_DATA_MOUNT: /data
+    restart: unless-stopped
+
+volumes:
+  mastery-config:

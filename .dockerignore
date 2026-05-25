@@ -1,0 +1,40 @@
+# Build artefacts & dependencies — always rebuilt inside the image
+**/node_modules
+**/dist
+**/.vite
+**/build
+**/__pycache__
+**/*.egg-info
+**/*.pyc
+
+# Local test scratch
+**/_test_*
+_test_output
+_test_*.yaml
+
+# IDE / OS
+.git
+.gitignore
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+
+# Docker meta (not needed in image context)
+Dockerfile
+docker-compose.yml
+docker-compose.override.yml
+.dockerignore
+.env
+.env.*
+
+# Top-level docs that the runtime doesn't need
+DOCKER.md
+
+# Existing instantiated profiles in the working tree — never bake user data into the image.
+# mastery-mcp/, mastery-template/, mastery-viewer/ are allowlisted so Dockerfile and
+# Dockerfile.mcp can COPY them.
+mastery-*/
+!mastery-template/
+!mastery-viewer/
+!mastery-mcp/
