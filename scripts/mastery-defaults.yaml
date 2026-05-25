@@ -1,0 +1,36 @@
+# mastery-defaults.yaml — personal defaults for generate-mastery scripts.
+#
+# Any value set here is used unless overridden on the CLI.
+# Anything left commented out falls back to the script's built-in default
+# (built-ins: hours_per_week=10, target_days=90, dreyfus=Novice, output_dir=".").
+#
+# The scripts look for this file in this order (first found wins):
+#   1. --config PATH (CLI)
+#   2. $MASTERY_DEFAULTS env var
+#   3. ./mastery-defaults.yaml          (current directory)
+#   4. <script-dir>/mastery-defaults.yaml
+#   5. ~/.mastery-defaults.yaml         (user home — recommended for personal defaults)
+#
+# Format: flat key: value pairs. Quotes optional. # comments allowed.
+# Keys mirror the CLI flag names (kebab-case OR snake_case both accepted).
+
+# ---- Personal study parameters ----
+# hours_per_week: 12
+# target_days: 60
+# dreyfus: AdvancedBeginner
+
+# ---- Defaults that rarely change ----
+# domain: ""
+# goal: ""
+# prior_knowledge: ""
+
+# ---- Filesystem ----
+# Where new mastery-<slug>/ folders are created. Leave commented to use cwd.
+# output_dir: "D:/src/mastery"
+#
+# To force every generation into a specific exact folder, use --output on the CLI.
+# Don't set output here (it would always overwrite the same folder).
+
+# ---- Template location ----
+# Usually auto-detected. Override only if you keep the template elsewhere.
+# template_dir: "D:/src/master/master-master/mastery-template"

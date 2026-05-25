@@ -1,0 +1,89 @@
+# Canonical Mastery Profile — machine-readable form of the schema in Part 5
+# Fill in the bracketed placeholders. Keep this file in sync with the markdown docs.
+
+MasteryProfile:
+  topic:
+    name: "[Topic Name]"               # e.g., "Event-Driven Architecture"
+    domain: "[Parent Domain]"          # e.g., "Software Architecture"
+    prerequisites: []                  # List of prerequisite topic names
+    estimated_hours_to_proficiency: 0  # 40–200 hours typical
+    estimated_hours_to_mastery: 0      # 200–2000+ depending on complexity
+
+  knowledge_components: []
+    # - id: KC-001
+    #   name: "[KC Name]"
+    #   type: conceptual               # conceptual | procedural | strategic | metacognitive
+    #   bloom_level_target: Apply      # Remember | Understand | Apply | Analyze | Evaluate | Create
+    #   difficulty: 3                  # 1–5
+    #   depends_on: []                 # List of KC ids
+    #   mastery_threshold: 0.85
+
+  mastery_definition:
+    required_kcs: []                   # KC ids that must be mastered
+    minimum_mastery_probability: 0.85
+    retention_threshold_30day: 0.80
+    application_task_count: 3
+    transfer_task_count: 5
+    bloom_minimum_level: Evaluate
+
+  learning_path:
+    phases:
+      - id: phase-0
+        name: Orientation
+        duration_weeks: 1
+        target_kcs: []
+        exit_criteria: "Domain map complete; KC list drafted; mentors/resources identified"
+      - id: phase-1
+        name: Foundation Building
+        duration_weeks: 2
+        target_kcs: []
+        exit_criteria: "All foundational KCs at ≥ 0.6 mastery probability"
+      - id: phase-2
+        name: Structured Practice
+        duration_weeks: 3
+        target_kcs: []
+        exit_criteria: "Pattern recognition on standard problems; ≥ 0.7 mastery on practiced KCs"
+      - id: phase-3
+        name: Deliberate Challenge
+        duration_weeks: 3
+        target_kcs: []
+        exit_criteria: "Weakest KCs lifted to ≥ 0.8 mastery via targeted drills"
+      - id: phase-4
+        name: Integration & Fluency
+        duration_weeks: 2
+        target_kcs: []
+        exit_criteria: "Multi-KC tasks completed under time pressure; can teach the topic"
+      - id: phase-5
+        name: Transfer & Extension
+        duration_weeks: 2
+        target_kcs: []
+        exit_criteria: "Far-transfer score ≥ 0.7; one novel real-world application shipped"
+    total_milestones: 6
+    review_cadence: "weekly KC audit, monthly project, 90-day transfer assessment"
+
+  measurement:
+    kc_tracker: true
+    retention_schedule_days: [1, 3, 7, 14, 30, 60, 90]
+    application_rubric_path: "05-measurement/application-rubric.md"
+    transfer_tasks_path: "07-transfer-tasks/transfer-task-index.md"
+
+  okrs:
+    objective: "Achieve proficient-level mastery of [Topic] within 90 days"
+    key_results:
+      - "100% of required KCs at ≥ 0.80 mastery probability"
+      - "≥ 80% rubric score on 3 application projects"
+      - "≥ 85% 30-day retention rate on all core KCs"
+      - "Self-explanation quality ≥ 4/5 to a non-expert"
+      - "1 novel real-world application of the domain"
+    review_cadence: "weekly + monthly + 90-day"
+
+  metacognitive_profile:
+    self_assessment_frequency: weekly
+    reflection_prompts_path: "08-metacognition/reflection-prompts.md"
+    calibration_check_frequency: weekly
+
+  current_state:
+    dreyfus_level: Novice              # Novice | AdvancedBeginner | Competent | Proficient | Expert
+    kc_mastery_vector: {}              # { KC-001: 0.42, KC-002: 0.10, ... }
+    overall_mastery_score: 0.0
+    last_assessed: "YYYY-MM-DD"
